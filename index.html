@@ -3,644 +3,427 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adnan Mohammed — Cloud Engineer | GCP & Kubernetes</title>
+  <title>Adnan Mohammed — Cloud Engineer</title>
   <style>
     :root {
-      --bg: #fffdf7;
+      --bg: #fafafa;
       --surface: #ffffff;
-      --ink: #18181b;
-      --muted: #52525b;
-      --border: #18181b;
-      --shadow: 5px 5px 0 #18181b;
-      --shadow-sm: 3px 3px 0 #18181b;
-      --blue: #60a5fa;
-      --mint: #34d399;
-      --yellow: #fde047;
-      --pink: #f472b6;
-      --purple: #a78bfa;
-      --peach: #fdba74;
+      --ink: #111111;
+      --muted: #525252;
+      --subtle: #737373;
+      --border: #e5e5e5;
+      --accent: #0f172a;
+      --mono-bg: #f4f4f5;
+      --live: #15803d;
+      --live-bg: #f0fdf4;
+      --live-border: #bbf7d0;
+      --plan: #a16207;
+      --plan-bg: #fefce8;
+      --plan-border: #fef08a;
     }
 
     [data-theme="dark"] {
-      --bg: #11131a;
-      --surface: #1b1f2a;
-      --ink: #f8fafc;
-      --muted: #cbd5e1;
-      --border: #f8fafc;
-      --shadow: 5px 5px 0 #60a5fa;
-      --shadow-sm: 3px 3px 0 #a78bfa;
+      --bg: #0a0a0a;
+      --surface: #121212;
+      --ink: #f5f5f5;
+      --muted: #a3a3a3;
+      --subtle: #737373;
+      --border: #262626;
+      --accent: #f5f5f5;
+      --mono-bg: #1c1c1c;
+      --live: #86efac;
+      --live-bg: rgba(21, 128, 61, 0.14);
+      --live-border: rgba(134, 239, 172, 0.25);
+      --plan: #fde047;
+      --plan-bg: rgba(161, 98, 7, 0.14);
+      --plan-border: rgba(253, 224, 71, 0.25);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
-      overflow-x: hidden;
-      transition: background 0.25s ease, color 0.25s ease;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Drifting background blobs */
-    .blob {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(70px);
-      opacity: 0.35;
-      z-index: -1;
-      pointer-events: none;
-      animation: float 14s ease-in-out infinite alternate;
-    }
-    .blob-1 { width: 320px; height: 320px; background: var(--blue); top: -80px; left: -60px; }
-    .blob-2 { width: 280px; height: 280px; background: var(--pink); bottom: 10%; right: -80px; animation-delay: -5s; }
-    .blob-3 { width: 240px; height: 240px; background: var(--yellow); top: 45%; left: 30%; opacity: 0.2; animation-delay: -9s; }
-
-    @keyframes float {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(35px, 28px) scale(1.08); }
-    }
-
-    .container {
-      max-width: 820px;
+    .wrap {
+      max-width: 720px;
       margin: 0 auto;
-      padding: 2rem 1.5rem 4.5rem;
+      padding: 3.5rem 1.5rem 5rem;
     }
 
     /* Top bar */
-    .topbar {
+    nav.top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 2.75rem;
+      margin-bottom: 3.5rem;
+      font-size: 0.9rem;
     }
 
-    .chip-btn {
+    .brand {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .theme-btn {
       appearance: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: var(--surface);
-      color: var(--ink);
-      border: 2px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      border-radius: 999px;
-      padding: 0.4rem 0.9rem;
-      font-size: 0.85rem;
-      font-weight: 700;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.8rem;
       cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .theme-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink);
     }
 
-    .chip-btn:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: var(--shadow);
-    }
-
-    .chip-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 var(--border);
-    }
-
-    .status-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--mint);
-      border: 1.5px solid var(--ink);
-      animation: pulse 1.8s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.3); }
-    }
-
-    /* Hero */
+    /* Header */
     header {
-      margin-bottom: 3.25rem;
-    }
-
-    .hello {
-      display: inline-block;
-      background: var(--yellow);
-      color: #18181b;
-      border: 2px solid #18181b;
-      border-radius: 8px;
-      padding: 0.2rem 0.65rem;
-      font-weight: 800;
-      font-size: 0.85rem;
-      transform: rotate(-2deg);
-      margin-bottom: 1rem;
-      box-shadow: 3px 3px 0 #18181b;
+      margin-bottom: 4rem;
     }
 
     h1 {
-      font-size: clamp(2.5rem, 6vw, 3.6rem);
-      font-weight: 900;
-      margin: 0 0 0.5rem;
-      letter-spacing: -0.03em;
-      line-height: 1.05;
-    }
-
-    .typer-line {
-      font-size: 1.2rem;
+      font-size: clamp(2rem, 4.5vw, 2.5rem);
       font-weight: 700;
-      margin: 0 0 1rem;
-      min-height: 1.8rem;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0 0 0.75rem;
     }
 
-    .typer {
-      background: linear-gradient(transparent 58%, var(--mint) 58%);
-      padding: 0 3px;
-    }
-
-    [data-theme="dark"] .typer {
-      background: linear-gradient(transparent 58%, #2563eb 58%);
-    }
-
-    .cursor {
-      display: inline-block;
-      width: 3px;
-      height: 1.1em;
-      background: var(--ink);
-      vertical-align: text-bottom;
-      margin-left: 2px;
-      animation: blink 0.9s steps(2) infinite;
-    }
-
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-
-    .tagline {
-      font-size: 1.02rem;
+    .lead {
+      font-size: 1.05rem;
       color: var(--muted);
-      margin: 0 0 1.75rem;
-      max-width: 58ch;
+      max-width: 56ch;
+      margin: 0 0 1.5rem;
     }
 
     .links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.7rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.6rem 1.1rem;
-      border-radius: 10px;
+      gap: 0.5rem 1.25rem;
       font-size: 0.92rem;
-      font-weight: 800;
-      text-decoration: none;
-      border: 2px solid var(--border);
-      background: var(--surface);
+    }
+
+    .links a {
       color: var(--ink);
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1px;
     }
 
-    .btn:hover {
-      transform: translate(-2px, -2px) rotate(-1deg);
-      box-shadow: var(--shadow);
+    .links a:hover {
+      border-bottom-color: var(--ink);
     }
 
-    .btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 var(--border);
-    }
-
-    .btn-primary {
-      background: var(--blue);
-      color: #18181b;
-      border-color: #18181b;
-      box-shadow: 4px 4px 0 #18181b;
-    }
-
-    /* Section Headings */
+    /* Sections */
     section {
-      margin-bottom: 3.25rem;
+      margin-bottom: 3.5rem;
     }
 
-    .section-title {
-      display: inline-block;
-      font-size: 1.35rem;
-      font-weight: 900;
+    h2 {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--subtle);
       margin: 0 0 1.25rem;
-      padding: 0.25rem 0.85rem;
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      box-shadow: var(--shadow-sm);
-      color: #18181b;
-    }
-    .st-1 { background: var(--pink); transform: rotate(-1deg); }
-    .st-2 { background: var(--mint); transform: rotate(1deg); }
-    .st-3 { background: var(--purple); transform: rotate(-0.8deg); }
-
-    /* Cards */
-    .card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 1.5rem 1.6rem;
-      margin-bottom: 1.5rem;
-      box-shadow: var(--shadow);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    .card:hover {
-      transform: translate(-3px, -3px);
-      box-shadow: 8px 8px 0 var(--border);
+    /* Projects */
+    .project {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
     }
+    .project:first-of-type { padding-top: 0.25rem; }
+    .project:last-of-type { border-bottom: none; padding-bottom: 0; }
 
-    [data-theme="dark"] .card:hover {
-      box-shadow: 8px 8px 0 var(--blue);
-    }
-
-    .card-top {
+    .project-head {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: baseline;
       flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-bottom: 0.55rem;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.45rem;
     }
 
-    .card h3 {
+    .project h3 {
+      font-size: 1.12rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
       margin: 0;
-      font-size: 1.18rem;
-      font-weight: 900;
     }
 
-    .code-link {
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: #18181b;
-      background: var(--yellow);
-      border: 2px solid #18181b;
-      border-radius: 8px;
-      padding: 0.22rem 0.65rem;
+    .repo-link {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
       text-decoration: none;
-      box-shadow: 2px 2px 0 #18181b;
-      transition: transform 0.12s ease;
+    }
+    .repo-link:hover {
+      color: var(--ink);
+      text-decoration: underline;
     }
 
-    .code-link:hover {
-      transform: rotate(2deg) scale(1.04);
-    }
-
-    .badges {
+    .statuses {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 0.85rem;
+      gap: 0.4rem;
+      margin-bottom: 0.8rem;
     }
 
-    .badge {
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 0.18rem 0.6rem;
-      border-radius: 999px;
-      border: 1.5px solid #18181b;
-      color: #18181b;
+    .status {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
+    }
+    .s-live { color: var(--live); background: var(--live-bg); border-color: var(--live-border); }
+    .s-plan { color: var(--plan); background: var(--plan-bg); border-color: var(--plan-border); }
+
+    .project p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 0 0 0.9rem;
     }
 
-    .b-green { background: var(--mint); }
-    .b-amber { background: var(--peach); }
+    .project p strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
 
-    .flow {
+    .pipeline {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 0.65rem;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.5rem;
       margin: 1rem 0 1.1rem;
     }
 
-    .step {
-      background: var(--bg);
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      padding: 0.7rem 0.85rem;
-      font-size: 0.84rem;
+    .stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.82rem;
       line-height: 1.45;
-      box-shadow: 2px 2px 0 var(--border);
-    }
-
-    .step.planned {
-      border-style: dashed;
-      box-shadow: none;
       color: var(--muted);
     }
 
-    .step-num {
+    .stage strong {
       display: block;
-      font-size: 0.72rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.2rem;
+      font-size: 0.8rem;
+      color: var(--ink);
+      margin-bottom: 0.15rem;
     }
 
-    .meta {
-      font-size: 0.88rem;
-      color: var(--muted);
-      background: var(--bg);
-      border: 1.5px dashed var(--border);
-      border-radius: 10px;
-      padding: 0.75rem 0.95rem;
+    .stage.unapplied {
+      border-style: dashed;
+      background: transparent;
+    }
+
+    .stack {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--subtle);
       margin-top: 0.75rem;
     }
 
-    .meta strong { color: var(--ink); }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 1rem;
-    }
-
-    .tag {
-      font-size: 0.76rem;
-      font-weight: 700;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      padding: 0.18rem 0.55rem;
-      background: var(--bg);
-      transition: transform 0.1s ease;
-    }
-
-    .tag:hover {
-      transform: translateY(-2px) rotate(-2deg);
-      background: var(--yellow);
-      color: #18181b;
-    }
-
-    .grid-2 {
+    /* Experience / Education rows */
+    .row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.1rem;
+      grid-template-columns: 150px 1fr;
+      gap: 0.5rem 1.5rem;
+      padding: 0.85rem 0;
     }
 
-    .card-meta {
-      font-size: 0.86rem;
-      font-weight: 700;
+    .when {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--subtle);
+      padding-top: 0.15rem;
+    }
+
+    .what h3 {
+      font-size: 1rem;
+      font-weight: 650;
+      margin: 0 0 0.2rem;
+    }
+
+    .what p {
+      font-size: 0.93rem;
       color: var(--muted);
-      margin-bottom: 0.4rem;
+      margin: 0;
     }
 
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.86em;
-      background: rgba(96, 165, 250, 0.22);
-      padding: 0.1rem 0.35rem;
-      border-radius: 5px;
+      background: var(--mono-bg);
+      padding: 0.1rem 0.3rem;
+      border-radius: 4px;
     }
 
     footer {
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 2px dashed var(--border);
+      margin-top: 4rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--subtle);
       display: flex;
       justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      font-size: 0.88rem;
-      font-weight: 700;
+      gap: 0.5rem;
     }
 
-    /* Confetti particles */
-    .confetti {
-      position: fixed;
-      width: 9px;
-      height: 9px;
-      pointer-events: none;
-      z-index: 9999;
-      border: 1px solid #18181b;
+    @media (max-width: 560px) {
+      .wrap { padding: 2.25rem 1.15rem 3.5rem; }
+      .row { grid-template-columns: 1fr; gap: 0.2rem; }
     }
   </style>
 </head>
 <body>
-  <div class="blob blob-1"></div>
-  <div class="blob blob-2"></div>
-  <div class="blob blob-3"></div>
-
-  <div class="container">
-    <div class="topbar">
-      <button class="chip-btn" id="statusChip" type="button" title="Click me!">
-        <span class="status-dot"></span>
-        <span id="statusText">Open to Cloud / Platform / SRE roles</span>
-      </button>
-      <button class="chip-btn" id="themeToggle" type="button">Dark mode</button>
-    </div>
+  <div class="wrap">
+    <nav class="top" aria-label="Utility">
+      <span class="brand">adnan-m0hd.github.io</span>
+      <button class="theme-btn" id="themeBtn" type="button">Dark</button>
+    </nav>
 
     <header>
-      <div class="hello">Hi, I'm Adnan</div>
       <h1>Adnan Mohammed</h1>
-      <p class="typer-line">I build <span class="typer" id="typer"></span><span class="cursor"></span></p>
-      <p class="tagline">
+      <p class="lead">
         Cloud Engineer focused on Google Cloud, Kubernetes, and reliable delivery. Previously a Cloud Associate at Accenture, with an M.S. in Computer Science.
       </p>
-      <nav class="links" aria-label="Primary links">
-        <a class="btn btn-primary" href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
-        <a class="btn" href="https://github.com/adnan-m0hd" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/m0hammed-adnan/ target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="mailto:contact.adnanmd@gmail.com">Email</a>
-      </nav>
+      <div class="links">
+        <a href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+        <a href="https://github.com/adnan-m0hd" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/m0hammed-adnan/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:contact.adnanmd@gmail.com">Email</a>
+      </div>
     </header>
 
     <main>
-      <section id="projects">
-        <h2 class="section-title st-1">Selected Projects</h2>
+      <section>
+        <h2>Selected Projects</h2>
 
-        <article class="card">
-          <div class="card-top">
+        <article class="project">
+          <div class="project-head">
             <h3>CI/CD Pipeline for a Containerized API</h3>
-            <a class="code-link" href="https://github.com/adnan-m0hd" target="_blank" rel="noopener">Read the code &rarr;</a>
+            <a class="repo-link" href="https://github.com/adnan-m0hd" target="_blank" rel="noopener">view repo &nearr;</a>
           </div>
-          <div class="badges">
-            <span class="badge b-green">CI Pipeline Active</span>
-            <span class="badge b-amber">Cloud Run: Written, Not Applied</span>
+          <div class="statuses">
+            <span class="status s-live">CI Active</span>
+            <span class="status s-plan">Cloud Run Terraform: Not Applied</span>
           </div>
           <p>
-            A Flask service paired with a GitHub Actions pipeline and Terraform for Google Cloud. Solid steps run automatically on CI today; the dashed step is written in Terraform and workflow config but not yet applied to a live GCP project.
+            A Flask service paired with a GitHub Actions pipeline and Terraform for Google Cloud. Solid stages run automatically in CI; the dashed stage is written in Terraform and workflow config but has not yet been applied to a live GCP project.
           </p>
-          <div class="flow" aria-label="Pipeline stages">
-            <div class="step">
-              <span class="step-num">1. Test &amp; Validate</span>
+          <div class="pipeline" aria-label="Pipeline stages">
+            <div class="stage">
+              <strong>1. Test &amp; Validate</strong>
               Run pytest, then check Terraform formatting and validity.
             </div>
-            <div class="step">
-              <span class="step-num">2. Build &amp; Push</span>
+            <div class="stage">
+              <strong>2. Build &amp; Push</strong>
               Non-root image tagged with commit SHA pushed to GHCR.
             </div>
-            <div class="step">
-              <span class="step-num">3. Smoke Test</span>
-              Start container on CI runner and call its health endpoint.
+            <div class="stage">
+              <strong>3. Smoke Test</strong>
+              Start container on the runner and hit its health endpoint.
             </div>
-            <div class="step planned">
-              <span class="step-num">4. Deploy (Planned)</span>
+            <div class="stage unapplied">
+              <strong>4. Deploy (planned)</strong>
               Cloud Run via Workload Identity Federation.
             </div>
           </div>
-          <div class="meta">
-            <strong>Security checks:</strong> Separate workflow runs secret scanning (Gitleaks), image vulnerability scanning (Trivy), and advisory Terraform checks (Checkov).<br />
-            <strong>Key decision:</strong> Cloud Run over GKE Autopilot for lower idle cost and simpler overhead on a stateless API.
-          </div>
-          <div class="tags">
-            <span class="tag">GitHub Actions</span>
-            <span class="tag">Terraform</span>
-            <span class="tag">Cloud Run</span>
-            <span class="tag">Docker</span>
-            <span class="tag">Workload Identity</span>
-            <span class="tag">Trivy / Gitleaks</span>
-          </div>
+          <p>
+            <strong>Security checks:</strong> Separate workflow runs Gitleaks, Trivy, and advisory Checkov scans.<br />
+            <strong>Trade-off:</strong> Cloud Run over GKE Autopilot for lower idle cost and simpler overhead on a stateless API.
+          </p>
+          <div class="stack">GitHub Actions &middot; Terraform &middot; Cloud Run &middot; Docker &middot; Workload Identity &middot; Trivy &middot; Gitleaks</div>
         </article>
 
-        <article class="card">
-          <div class="card-top">
+        <article class="project">
+          <div class="project-head">
             <h3>k8s-helm-platform &mdash; Local Runbook RAG</h3>
-            <a class="code-link" href="https://github.com/adnan-m0hd" target="_blank" rel="noopener">Read the code &rarr;</a>
+            <a class="repo-link" href="https://github.com/adnan-m0hd" target="_blank" rel="noopener">view repo &nearr;</a>
           </div>
-          <div class="badges">
-            <span class="badge b-green">Multi-node kind + Helm</span>
+          <div class="statuses">
+            <span class="status s-live">Multi-node kind + Helm</span>
           </div>
           <p>
             A containerized Flask Runbook RAG API (<code>flask-rag-api</code>) backed by a local Ollama LLM, deployed onto a multi-node kind Kubernetes cluster using Helm charts.
           </p>
-          <div class="meta">
+          <p>
             <strong>Platform controls:</strong> Calico CNI for pod networking, Kubernetes <code>NetworkPolicies</code> for traffic isolation, and a <code>HorizontalPodAutoscaler</code> (HPA) to scale the API layer.<br />
-            <strong>Key decision:</strong> Local Ollama + kind keeps iteration fast and zero-cost while exercising real Helm templating, CNI enforcement, and autoscaling mechanics.
-          </div>
-          <div class="tags">
-            <span class="tag">Kubernetes (kind)</span>
-            <span class="tag">Helm</span>
-            <span class="tag">Calico CNI</span>
-            <span class="tag">NetworkPolicies</span>
-            <span class="tag">HPA</span>
-            <span class="tag">Python / Flask</span>
-            <span class="tag">Ollama</span>
-          </div>
+            <strong>Trade-off:</strong> Local Ollama and kind keep iteration fast and zero-cost while exercising real Helm templating, CNI enforcement, and autoscaling mechanics.
+          </p>
+          <div class="stack">Kubernetes (kind) &middot; Helm &middot; Calico CNI &middot; NetworkPolicies &middot; HPA &middot; Flask &middot; Ollama</div>
         </article>
       </section>
 
-      <section id="experience">
-        <h2 class="section-title st-2">Experience</h2>
-        <div class="card">
-          <h3>Cloud Associate &mdash; Accenture</h3>
-          <div class="card-meta">August 2022 &ndash; July 2024</div>
-          <p style="margin:0;">
-            Hands-on Google Cloud infrastructure and operations work across GKE, Compute Engine, Cloud Run, Cloud SQL, BigQuery, VPC networking, IAM, and Terraform.
-          </p>
+      <section>
+        <h2>Experience</h2>
+        <div class="row">
+          <div class="when">Aug 2022 &ndash; Jul 2024</div>
+          <div class="what">
+            <h3>Cloud Associate &mdash; Accenture</h3>
+            <p>Hands-on Google Cloud infrastructure and operations work across GKE, Compute Engine, Cloud Run, Cloud SQL, BigQuery, VPC networking, IAM, and Terraform.</p>
+          </div>
         </div>
       </section>
 
-      <section id="education">
-        <h2 class="section-title st-3">Education &amp; Certification</h2>
-        <div class="grid-2">
-          <div class="card">
-            <h3>M.S. Computer Science</h3>
-            <div class="card-meta">Jacksonville State University &middot; May 2026</div>
-            <p style="margin:0;color:var(--muted);font-size:0.92rem;">Distributed systems, cloud infrastructure, and applied AI.</p>
+      <section>
+        <h2>Education &amp; Certification</h2>
+        <div class="row">
+          <div class="when">May 2026</div>
+          <div class="what">
+            <h3>M.S. Computer Science &mdash; Jacksonville State University</h3>
+            <p>Distributed systems, cloud infrastructure, and applied AI.</p>
           </div>
-          <div class="card">
+        </div>
+        <div class="row">
+          <div class="when">Verify expiry</div>
+          <div class="what">
             <h3>Google Cloud Associate Cloud Engineer</h3>
-            <div class="card-meta">Verify expiration date (3-year validity)</div>
-            <p style="margin:0;color:var(--muted);font-size:0.92rem;">Core GCP deployment, networking, and operations.</p>
+            <p>Core GCP deployment, networking, and operations (3-year validity).</p>
           </div>
         </div>
       </section>
     </main>
 
     <footer>
-      <span>&copy; 2026 Adnan Mohammed &middot; Zero trackers, zero build step</span>
-      <button class="chip-btn" id="confettiBtn" type="button">Celebrate deploy</button>
+      <span>&copy; 2026 Adnan Mohammed</span>
+      <span>Static HTML/CSS &middot; Hosted on GitHub Pages</span>
     </footer>
   </div>
 
   <script>
-    // Theme toggle
     const root = document.documentElement;
-    const themeBtn = document.getElementById('themeToggle');
+    const btn = document.getElementById('themeBtn');
     const saved = localStorage.getItem('theme');
     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    function applyTheme(t) {
+    function setTheme(t) {
       root.setAttribute('data-theme', t);
-      themeBtn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
+      btn.textContent = t === 'dark' ? 'Light' : 'Dark';
     }
-    applyTheme(saved || (prefersDark ? 'dark' : 'light'));
-    themeBtn.addEventListener('click', () => {
+    setTheme(saved || (prefersDark ? 'dark' : 'light'));
+    btn.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       localStorage.setItem('theme', next);
-      applyTheme(next);
-    });
-
-    // Clickable status quips
-    const quips = [
-      'Open to Cloud / Platform / SRE roles',
-      'YAML Wrangler & Container Tamer',
-      'Keeping idle cloud bills at $0.00',
-      'Powered by coffee & kubectl get pods'
-    ];
-    let qi = 0;
-    document.getElementById('statusChip').addEventListener('click', () => {
-      qi = (qi + 1) % quips.length;
-      document.getElementById('statusText').textContent = quips[qi];
-    });
-
-    // Typewriter effect
-    const phrases = [
-      'reliable Kubernetes platforms.',
-      'boring, rock-solid CI/CD pipelines.',
-      'Terraform that passes checkov.',
-      'local AI stacks with Ollama & Helm.'
-    ];
-    const typer = document.getElementById('typer');
-    let pi = 0, ci = 0, deleting = false;
-    function tick() {
-      const word = phrases[pi];
-      typer.textContent = deleting ? word.slice(0, --ci) : word.slice(0, ++ci);
-      let delay = deleting ? 32 : 58;
-      if (!deleting && ci === word.length) { delay = 1500; deleting = true; }
-      else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; delay = 250; }
-      setTimeout(tick, delay);
-    }
-    tick();
-
-    // Confetti burst
-    const colors = ['#60a5fa', '#34d399', '#fde047', '#f472b6', '#a78bfa', '#fdba74'];
-    document.getElementById('confettiBtn').addEventListener('click', (e) => {
-      const rect = e.target.getBoundingClientRect();
-      const ox = rect.left + rect.width / 2;
-      const oy = rect.top + rect.height / 2;
-      for (let i = 0; i < 36; i++) {
-        const el = document.createElement('div');
-        el.className = 'confetti';
-        el.style.left = ox + 'px';
-        el.style.top = oy + 'px';
-        el.style.background = colors[i % colors.length];
-        el.style.borderRadius = i % 2 === 0 ? '50%' : '2px';
-        document.body.appendChild(el);
-        const angle = (Math.random() * Math.PI) + Math.PI;
-        const speed = 5 + Math.random() * 8;
-        let vx = Math.cos(angle) * speed * (Math.random() > 0.5 ? 1 : -1) * 1.4;
-        let vy = -6 - Math.random() * 8;
-        let x = ox, y = oy, rot = 0, life = 0;
-        const timer = setInterval(() => {
-          life++;
-          vy += 0.45;
-          x += vx;
-          y += vy;
-          rot += 12;
-          el.style.transform = `translate(${x - ox}px, ${y - oy}px) rotate(${rot}deg)`;
-          el.style.opacity = Math.max(0, 1 - life / 55);
-          if (life > 55) { clearInterval(timer); el.remove(); }
-        }, 16);
-      }
+      setTheme(next);
     });
   </script>
 </body>

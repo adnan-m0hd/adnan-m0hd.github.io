@@ -1,54 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-palette="paper">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adnan Mohammed — Cloud Engineer</title>
   <style>
-    :root {
-      --bg: #f7f6f2;
-      --grid: rgba(24, 24, 27, 0.045);
+    :root, [data-palette="paper"] {
+      --bg: #f6f5f0;
       --surface: #ffffff;
-      --term-bg: #14171f;
-      --term-bar: #1e222d;
-      --term-ink: #e5e7eb;
-      --term-dim: #9ca3af;
-      --term-accent: #5eead4;
-      --term-warn: #fcd34d;
-      --ink: #18181b;
+      --ink: #16161a;
       --muted: #52525b;
       --subtle: #71717a;
-      --border: #e4e4e7;
-      --border-strong: #18181b;
+      --border: #e0ded6;
       --accent: #0f766e;
-      --accent-soft: #f0fdfa;
+      --accent-soft: #ecfdf5;
       --warn: #b45309;
       --warn-soft: #fffbeb;
-      --warn-border: #fde68a;
-      --ok: #15803d;
-      --ok-soft: #f0fdf4;
-      --ok-border: #bbf7d0;
+      --term-bg: #18181b;
+      --term-ink: #f4f4f5;
     }
 
-    [data-theme="dark"] {
-      --bg: #0f1117;
-      --grid: rgba(255, 255, 255, 0.035);
-      --surface: #161922;
-      --term-bg: #0b0d12;
-      --term-bar: #141720;
-      --ink: #f4f4f5;
-      --muted: #a1a1aa;
-      --subtle: #71717a;
-      --border: #262936;
-      --border-strong: #5eead4;
+    [data-palette="midnight"] {
+      --bg: #0c0e14;
+      --surface: #141721;
+      --ink: #f3f4f6;
+      --muted: #9ca3af;
+      --subtle: #6b7280;
+      --border: #262b3b;
       --accent: #5eead4;
-      --accent-soft: rgba(94, 234, 212, 0.1);
+      --accent-soft: rgba(94, 234, 212, 0.12);
       --warn: #fcd34d;
-      --warn-soft: rgba(245, 158, 11, 0.1);
-      --warn-border: rgba(252, 211, 77, 0.25);
-      --ok: #86efac;
-      --ok-soft: rgba(34, 197, 94, 0.1);
-      --ok-border: rgba(134, 239, 172, 0.25);
+      --warn-soft: rgba(252, 211, 77, 0.12);
+      --term-bg: #08090d;
+      --term-ink: #e5e7eb;
+    }
+
+    [data-palette="blueprint"] {
+      --bg: #eff4fb;
+      --surface: #ffffff;
+      --ink: #0f2544;
+      --muted: #3b5375;
+      --subtle: #647c9e;
+      --border: #cfe0f5;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --term-bg: #0f2544;
+      --term-ink: #e0edff;
+    }
+
+    [data-palette="moss"] {
+      --bg: #f1f5f0;
+      --surface: #fbfdfb;
+      --ink: #1a241c;
+      --muted: #4a594d;
+      --subtle: #6d7d70;
+      --border: #d5e0d6;
+      --accent: #2f6f44;
+      --accent-soft: #e3f1e7;
+      --warn: #9a5b13;
+      --warn-soft: #fdf3e7;
+      --term-bg: #1a241c;
+      --term-ink: #e6efe7;
     }
 
     * { box-sizing: border-box; }
@@ -56,28 +70,26 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(var(--grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-      background-size: 32px 32px;
+      background: var(--bg);
       color: var(--ink);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     .wrap {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 2.75rem 1.5rem 5rem;
+      padding: 2.75rem 1.5rem 5.5rem;
     }
 
-    /* Nav */
+    /* Top Nav */
     nav.top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 3rem;
+      margin-bottom: 3.5rem;
+      gap: 1rem;
     }
 
     .brand {
@@ -87,41 +99,47 @@
       color: var(--muted);
     }
 
-    .theme-btn {
-      appearance: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .top-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .top-links a {
       color: var(--muted);
-      border-radius: 6px;
-      padding: 0.3rem 0.68rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
-      cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease;
+      text-decoration: none;
     }
-    .theme-btn:hover {
-      color: var(--ink);
-      border-color: var(--border-strong);
-    }
+    .top-links a:hover { color: var(--ink); }
 
-    /* Header */
-    header {
-      margin-bottom: 2.25rem;
-    }
+    /* Hero with playful letter hover (Daniel Sun inspired) */
+    header { margin-bottom: 3.25rem; }
 
-    h1 {
-      font-size: clamp(2.1rem, 5vw, 2.75rem);
+    .name {
+      font-size: clamp(2.4rem, 6vw, 3.4rem);
       font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.1;
-      margin: 0 0 0.7rem;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      margin: 0 0 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 0.32em;
+    }
+
+    .name span.char {
+      display: inline-block;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.18s ease;
+      cursor: default;
+    }
+    .name span.char:hover {
+      transform: translateY(-6px) rotate(-4deg);
+      color: var(--accent);
     }
 
     .lead {
-      font-size: 1.04rem;
+      font-size: 1.06rem;
       color: var(--muted);
-      max-width: 58ch;
-      margin: 0 0 1.4rem;
+      max-width: 56ch;
+      margin: 0 0 1.5rem;
     }
 
     .actions {
@@ -134,126 +152,45 @@
       appearance: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      font-family: inherit;
       font-size: 0.88rem;
       font-weight: 600;
-      padding: 0.48rem 0.9rem;
-      border-radius: 7px;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.12s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--border-strong);
-    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+
     .btn-primary {
       background: var(--ink);
       color: var(--bg);
       border-color: var(--ink);
     }
-    [data-theme="dark"] .btn-primary {
+    [data-palette="midnight"] .btn-primary {
       background: var(--accent);
-      color: #0f1117;
+      color: #0c0e14;
       border-color: var(--accent);
     }
 
-    /* Playful Terminal */
-    .terminal {
-      background: var(--term-bg);
-      color: var(--term-ink);
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      overflow: hidden;
-      margin-bottom: 3.5rem;
-      box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.35);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.83rem;
-    }
-
-    .term-bar {
-      background: var(--term-bar);
-      padding: 0.55rem 0.9rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .dots {
-      display: flex;
-      gap: 0.4rem;
-    }
-    .dots span {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #4b5563;
-    }
-    .dots span:nth-child(1) { background: #ef4444; }
-    .dots span:nth-child(2) { background: #f59e0b; }
-    .dots span:nth-child(3) { background: #10b981; }
-
-    .term-title {
-      font-size: 0.74rem;
-      color: var(--term-dim);
-    }
-
-    .term-body {
-      padding: 0.95rem 1.1rem;
-      min-height: 120px;
-      line-height: 1.55;
-    }
-
-    .prompt { color: var(--term-accent); }
-    .cmd-out { color: #d1d5db; margin: 0.25rem 0 0.75rem; white-space: pre-wrap; }
-
-    .term-cmds {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      padding: 0.65rem 1.1rem 0.85rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .cmd-pill {
-      appearance: none;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--term-ink);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 5px;
-      padding: 0.22rem 0.55rem;
-      font-family: inherit;
-      font-size: 0.76rem;
-      cursor: pointer;
-      transition: background 0.12s ease, border-color 0.12s ease;
-    }
-    .cmd-pill:hover {
-      background: rgba(94, 234, 212, 0.14);
-      border-color: var(--term-accent);
-      color: var(--term-accent);
-    }
-
-    /* Sections */
-    section {
-      margin-bottom: 3.5rem;
-    }
+    /* Section Headings */
+    section { margin-bottom: 3.5rem; }
 
     .sec-head {
       display: flex;
-      align-items: center;
-      gap: 0.6rem;
+      justify-content: space-between;
+      align-items: baseline;
       margin-bottom: 1.15rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
     }
 
     h2 {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -261,24 +198,24 @@
       margin: 0;
     }
 
-    .sec-line {
-      flex: 1;
-      height: 1px;
-      background: var(--border);
+    .sec-hint {
+      font-size: 0.76rem;
+      color: var(--subtle);
     }
 
-    /* Cards */
+    /* Interactive Case Study Cards (Bradley Ziffer / Conor O'Hollaren inspired) */
     .project {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 1.35rem 1.5rem;
-      margin-bottom: 1.25rem;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      margin-bottom: 1.15rem;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .project:hover {
       transform: translateY(-2px);
-      border-color: var(--border-strong);
+      border-color: var(--accent);
+      box-shadow: 0 10px 26px -18px rgba(0, 0, 0, 0.25);
     }
 
     .project-head {
@@ -291,7 +228,7 @@
     }
 
     .project h3 {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       font-weight: 700;
       letter-spacing: -0.01em;
       margin: 0;
@@ -299,7 +236,7 @@
 
     .repo-link {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--accent);
       text-decoration: none;
     }
@@ -309,96 +246,156 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.4rem;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.75rem;
     }
 
     .status {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.72rem;
-      padding: 0.15rem 0.5rem;
-      border-radius: 4px;
-      border: 1px solid transparent;
+      font-weight: 600;
+      padding: 0.15rem 0.52rem;
+      border-radius: 5px;
     }
-    .s-live { color: var(--ok); background: var(--ok-soft); border-color: var(--ok-border); }
-    .s-plan { color: var(--warn); background: var(--warn-soft); border-color: var(--warn-border); }
+    .s-live { color: var(--accent); background: var(--accent-soft); }
+    .s-plan { color: var(--warn); background: var(--warn-soft); }
 
     .project p {
       font-size: 0.94rem;
       color: var(--muted);
       margin: 0 0 0.85rem;
     }
-    .project p strong { color: var(--ink); font-weight: 600; }
+
+    /* Native expandable details for case study phases */
+    details.phases {
+      margin-top: 0.65rem;
+      border-top: 1px dashed var(--border);
+      padding-top: 0.65rem;
+    }
+
+    details.phases summary {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    details.phases summary::-webkit-details-marker { display: none; }
+    details.phases summary::before {
+      content: "+";
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    details.phases[open] summary::before { content: "−"; }
 
     .pipeline {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 0.5rem;
-      margin: 0.9rem 0 1rem;
+      margin: 0.85rem 0 0.75rem;
     }
 
     .stage {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.65rem 0.8rem;
-      font-size: 0.82rem;
+      border-radius: 7px;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.81rem;
       line-height: 1.45;
       color: var(--muted);
     }
     .stage strong {
       display: block;
-      font-size: 0.79rem;
       color: var(--ink);
-      margin-bottom: 0.15rem;
+      margin-bottom: 0.12rem;
     }
-    .stage.unapplied {
-      border-style: dashed;
-      background: transparent;
-    }
+    .stage.unapplied { border-style: dashed; background: transparent; }
 
     .stack {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--subtle);
-      padding-top: 0.7rem;
-      border-top: 1px dashed var(--border);
+      margin-top: 0.85rem;
     }
 
-    /* Timeline rows */
+    /* Mini Terminal (playful personal touch) */
+    .terminal {
+      background: var(--term-bg);
+      color: var(--term-ink);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+    .term-out { min-height: 44px; margin-bottom: 0.75rem; white-space: pre-wrap; }
+    .term-cmds { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .cmd-pill {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--term-ink);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 5px;
+      padding: 0.2rem 0.55rem;
+      font-family: inherit;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .cmd-pill:hover { background: rgba(255, 255, 255, 0.18); }
+
+    /* Experience / Education */
     .row {
       display: grid;
       grid-template-columns: 150px 1fr;
-      gap: 0.35rem 1.5rem;
-      padding: 0.8rem 0;
+      gap: 0.3rem 1.5rem;
+      padding: 0.85rem 0;
       border-bottom: 1px solid var(--border);
     }
     .row:last-child { border-bottom: none; }
-
     .when {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: var(--subtle);
       padding-top: 0.15rem;
     }
-
     .what h3 { font-size: 1rem; font-weight: 700; margin: 0 0 0.2rem; }
     .what p { font-size: 0.92rem; color: var(--muted); margin: 0; }
 
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.85em;
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 0.1rem 0.3rem;
-      border-radius: 4px;
+    /* Floating Palette Switcher (Spencer Gabor inspired) */
+    .palette-dock {
+      position: fixed;
+      bottom: 1.15rem;
+      right: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.6rem;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.25);
+      z-index: 50;
     }
+    .swatch {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+    .swatch:hover { transform: scale(1.18); }
+    .swatch[aria-pressed="true"] { border-color: var(--ink); transform: scale(1.12); }
 
     footer {
-      margin-top: 3.5rem;
-      padding-top: 1.25rem;
+      margin-top: 3rem;
+      padding-top: 1.2rem;
       border-top: 1px solid var(--border);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--subtle);
       display: flex;
       justify-content: space-between;
@@ -407,20 +404,24 @@
     }
 
     @media (max-width: 560px) {
-      .wrap { padding: 2rem 1.15rem 3.5rem; }
+      .wrap { padding: 2rem 1.1rem 4.5rem; }
       .row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <nav class="top" aria-label="Utility">
+    <nav class="top">
       <span class="brand">~/adnan-m0hd</span>
-      <button class="theme-btn" id="themeBtn" type="button">dark mode</button>
+      <div class="top-links">
+        <a href="#work">Work</a>
+        <a href="#background">Background</a>
+        <a href="mailto:contact.adnanmd@gmail.com">Contact</a>
+      </div>
     </nav>
 
     <header>
-      <h1>Adnan Mohammed</h1>
+      <h1 class="name" id="heroName" aria-label="Adnan Mohammed">Adnan Mohammed</h1>
       <p class="lead">
         Cloud Engineer focused on Google Cloud, Kubernetes, and reliable delivery. Previously a Cloud Associate at Accenture, with an M.S. in Computer Science.
       </p>
@@ -428,36 +429,15 @@
         <a class="btn btn-primary" href="https://adnan-m0hd.github.io/resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
         <a class="btn" href="https://github.com/adnan-m0hd" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/m0hammed-adnan/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="mailto:contact.adnanmd@gmail.com">Email</a>
+        <button class="btn" id="copyEmail" type="button">Copy email</button>
       </div>
     </header>
 
-    <section aria-label="Interactive terminal">
-      <div class="terminal">
-        <div class="term-bar">
-          <div class="dots"><span></span><span></span><span></span></div>
-          <span class="term-title">adnan@cloud ~ bash</span>
-          <span></span>
-        </div>
-        <div class="term-body" id="termOut">
-          <div><span class="prompt">$</span> whoami</div>
-          <div class="cmd-out">Cloud engineer who likes clean Terraform plans, quiet pagers, and zero surprise cloud bills.</div>
-          <div style="color:#6b7280;font-size:0.78rem;">Click a command below &darr;</div>
-        </div>
-        <div class="term-cmds">
-          <button class="cmd-pill" data-cmd="whoami" type="button">$ whoami</button>
-          <button class="cmd-pill" data-cmd="stack" type="button">$ cat stack.txt</button>
-          <button class="cmd-pill" data-cmd="projects" type="button">$ ls projects/</button>
-          <button class="cmd-pill" data-cmd="status" type="button">$ kubectl get mood</button>
-        </div>
-      </div>
-    </section>
-
     <main>
-      <section>
+      <section id="work">
         <div class="sec-head">
-          <h2>01 // Selected Projects</h2>
-          <div class="sec-line"></div>
+          <h2>Recent Adventures</h2>
+          <span class="sec-hint">Click "+" to inspect details</span>
         </div>
 
         <article class="project">
@@ -470,30 +450,20 @@
             <span class="status s-plan">Cloud Run Terraform: Not Applied</span>
           </div>
           <p>
-            A Flask service paired with a GitHub Actions pipeline and Terraform for Google Cloud. Solid stages run automatically in CI; the dashed stage is written in Terraform and workflow config but has not yet been applied to a live GCP project.
+            A Flask service paired with a GitHub Actions pipeline and Terraform for Google Cloud. Solid stages run automatically in CI; the dashed stage is written but not yet applied to a live GCP project.
           </p>
-          <div class="pipeline" aria-label="Pipeline stages">
-            <div class="stage">
-              <strong>1. Test &amp; Validate</strong>
-              Run pytest, then check Terraform formatting and validity.
+          <details class="phases" open>
+            <summary>Pipeline stages &amp; trade-offs</summary>
+            <div class="pipeline">
+              <div class="stage"><strong>1. Test &amp; Validate</strong>Run pytest and check Terraform formatting/validity.</div>
+              <div class="stage"><strong>2. Build &amp; Push</strong>Non-root image tagged with commit SHA to GHCR.</div>
+              <div class="stage"><strong>3. Smoke Test</strong>Start container on runner and hit health endpoint.</div>
+              <div class="stage unapplied"><strong>4. Deploy (planned)</strong>Cloud Run via Workload Identity Federation.</div>
             </div>
-            <div class="stage">
-              <strong>2. Build &amp; Push</strong>
-              Non-root image tagged with commit SHA pushed to GHCR.
-            </div>
-            <div class="stage">
-              <strong>3. Smoke Test</strong>
-              Start container on the runner and hit its health endpoint.
-            </div>
-            <div class="stage unapplied">
-              <strong>4. Deploy (planned)</strong>
-              Cloud Run via Workload Identity Federation.
-            </div>
-          </div>
-          <p>
-            <strong>Security checks:</strong> Separate workflow runs Gitleaks, Trivy, and advisory Checkov scans.<br />
-            <strong>Trade-off:</strong> Cloud Run over GKE Autopilot for lower idle cost and simpler overhead on a stateless API.
-          </p>
+            <p style="margin:0;font-size:0.88rem;">
+              <strong>Security:</strong> Separate workflow runs Gitleaks, Trivy, and advisory Checkov scans. <strong>Trade-off:</strong> Cloud Run over GKE Autopilot for lower idle cost on a stateless API.
+            </p>
+          </details>
           <div class="stack">GitHub Actions &middot; Terraform &middot; Cloud Run &middot; Docker &middot; Workload Identity &middot; Trivy &middot; Gitleaks</div>
         </article>
 
@@ -506,34 +476,45 @@
             <span class="status s-live">Multi-node kind + Helm</span>
           </div>
           <p>
-            A containerized Flask Runbook RAG API (<code>flask-rag-api</code>) backed by a local Ollama LLM, deployed onto a multi-node kind Kubernetes cluster using Helm charts.
+            A containerized Flask Runbook RAG API backed by a local Ollama LLM, deployed onto a multi-node kind Kubernetes cluster using Helm charts.
           </p>
-          <p>
-            <strong>Platform controls:</strong> Calico CNI for pod networking, Kubernetes <code>NetworkPolicies</code> for traffic isolation, and a <code>HorizontalPodAutoscaler</code> (HPA) to scale the API layer.<br />
-            <strong>Trade-off:</strong> Local Ollama and kind keep iteration fast and zero-cost while exercising real Helm templating, CNI enforcement, and autoscaling mechanics.
-          </p>
+          <details class="phases">
+            <summary>Platform controls &amp; trade-offs</summary>
+            <p style="margin:0.65rem 0 0;font-size:0.88rem;">
+              <strong>Controls:</strong> Calico CNI for pod networking, Kubernetes <code>NetworkPolicies</code> for traffic isolation, and a <code>HorizontalPodAutoscaler</code> (HPA) to scale the API layer.<br />
+              <strong>Trade-off:</strong> Local Ollama and kind keep iteration fast and zero-cost while exercising real Helm templating, CNI enforcement, and autoscaling mechanics.
+            </p>
+          </details>
           <div class="stack">Kubernetes (kind) &middot; Helm &middot; Calico CNI &middot; NetworkPolicies &middot; HPA &middot; Flask &middot; Ollama</div>
         </article>
       </section>
 
       <section>
         <div class="sec-head">
-          <h2>02 // Experience</h2>
-          <div class="sec-line"></div>
+          <h2>Quick Shell</h2>
+          <span class="sec-hint">Try a command</span>
+        </div>
+        <div class="terminal">
+          <div class="term-out" id="termOut">$ whoami
+Cloud engineer who prefers clean Terraform plans, quiet pagers, and zero surprise bills.</div>
+          <div class="term-cmds">
+            <button class="cmd-pill" data-cmd="whoami" type="button">whoami</button>
+            <button class="cmd-pill" data-cmd="stack" type="button">cat stack.txt</button>
+            <button class="cmd-pill" data-cmd="mood" type="button">kubectl get mood</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="background">
+        <div class="sec-head">
+          <h2>Experience &amp; Credentials</h2>
         </div>
         <div class="row">
           <div class="when">Aug 2022 &ndash; Jul 2024</div>
           <div class="what">
             <h3>Cloud Associate &mdash; Accenture</h3>
-            <p>Hands-on Google Cloud infrastructure and operations work across GKE, Compute Engine, Cloud Run, Cloud SQL, BigQuery, VPC networking, IAM, and Terraform.</p>
+            <p>Google Cloud infrastructure and operations across GKE, Compute Engine, Cloud Run, Cloud SQL, BigQuery, VPC networking, IAM, and Terraform.</p>
           </div>
-        </div>
-      </section>
-
-      <section>
-        <div class="sec-head">
-          <h2>03 // Education &amp; Certification</h2>
-          <div class="sec-line"></div>
         </div>
         <div class="row">
           <div class="when">May 2026</div>
@@ -554,55 +535,58 @@
 
     <footer>
       <span>&copy; 2026 Adnan Mohammed</span>
-      <span>no build step &middot; no trackers</span>
+      <span>try the color dots &rarr;</span>
     </footer>
   </div>
 
+  <!-- Palette Switcher -->
+  <div class="palette-dock" role="group" aria-label="Color palette">
+    <button class="swatch" data-p="paper" title="Paper" style="background:#f6f5f0;" aria-pressed="true"></button>
+    <button class="swatch" data-p="blueprint" title="Blueprint" style="background:#1d4ed8;" aria-pressed="false"></button>
+    <button class="swatch" data-p="moss" title="Moss" style="background:#2f6f44;" aria-pressed="false"></button>
+    <button class="swatch" data-p="midnight" title="Midnight" style="background:#0c0e14;" aria-pressed="false"></button>
+  </div>
+
   <script>
-    // Theme toggle
+    // Split hero name into bouncy individual letters
+    const h1 = document.getElementById('heroName');
+    const words = h1.textContent.trim().split(' ');
+    h1.innerHTML = words.map(w =>
+      `<span>${[...w].map(ch => `<span class="char">${ch}</span>`).join('')}</span>`
+    ).join('');
+
+    // Palette switcher (saved in localStorage)
     const root = document.documentElement;
-    const themeBtn = document.getElementById('themeBtn');
-    const saved = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    function setTheme(t) {
-      root.setAttribute('data-theme', t);
-      themeBtn.textContent = t === 'dark' ? 'light mode' : 'dark mode';
+    const swatches = document.querySelectorAll('.swatch');
+    function setPalette(p) {
+      root.setAttribute('data-palette', p);
+      localStorage.setItem('palette', p);
+      swatches.forEach(s => s.setAttribute('aria-pressed', s.dataset.p === p ? 'true' : 'false'));
     }
-    setTheme(saved || (prefersDark ? 'dark' : 'light'));
-    themeBtn.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('theme', next);
-      setTheme(next);
+    setPalette(localStorage.getItem('palette') || 'paper');
+    swatches.forEach(s => s.addEventListener('click', () => setPalette(s.dataset.p)));
+
+    // Copy email button
+    const copyBtn = document.getElementById('copyEmail');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('contact.adnanmd@gmail.com');
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => copyBtn.textContent = 'Copy email', 1600);
+      } catch {
+        copyBtn.textContent = 'contact.adnanmd@gmail.com';
+      }
     });
 
-    // Interactive terminal
+    // Mini shell
     const out = document.getElementById('termOut');
-    const replies = {
-      whoami: {
-        cmd: 'whoami',
-        res: 'Cloud engineer who likes clean Terraform plans, quiet pagers, and zero surprise cloud bills.'
-      },
-      stack: {
-        cmd: 'cat stack.txt',
-        res: 'GCP · Kubernetes · Helm · Terraform · Docker · GitHub Actions · Python/Flask · Ollama'
-      },
-      projects: {
-        cmd: 'ls projects/',
-        res: 'ci-cd-cloud-run-api/   (CI active, TF written/unapplied)\nk8s-helm-platform/     (kind + Calico + NetworkPolicies + HPA)'
-      },
-      status: {
-        cmd: 'kubectl get mood',
-        res: 'NAME          READY   STATUS     AGE\nadnan         1/1     Shipping   26y'
-      }
+    const cmds = {
+      whoami: '$ whoami\nCloud engineer who prefers clean Terraform plans, quiet pagers, and zero surprise bills.',
+      stack: '$ cat stack.txt\nGCP · Kubernetes · Helm · Terraform · Docker · GitHub Actions · Flask · Ollama',
+      mood: '$ kubectl get mood\nNAME    READY   STATUS     AGE\nadnan   1/1     Shipping   26y'
     };
-
-    document.querySelectorAll('.cmd-pill').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const entry = replies[btn.dataset.cmd];
-        out.innerHTML =
-          `<div><span class="prompt">$</span> ${entry.cmd}</div>` +
-          `<div class="cmd-out">${entry.res}</div>`;
-      });
+    document.querySelectorAll('.cmd-pill').forEach(b => {
+      b.addEventListener('click', () => out.textContent = cmds[b.dataset.cmd]);
     });
   </script>
 </body>

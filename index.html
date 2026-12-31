@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adnan Mohammed — Cloud Engineer | GCP & Kubernetes</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f6f8fa;
+      --text: #1f2328;
+      --muted: #59636e;
+      --border: #d1d9e0;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --dashed-border: #8c959f;
+      --badge-bg: #eff1f3;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --surface: #161b22;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --accent: #58a6ff;
+        --accent-soft: #1f2d3d;
+        --dashed-border: #6e7681;
+        --badge-bg: #21262d;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 4rem;
+    }
+
+    header {
+      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      margin: 0 0 0.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    .tagline {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin: 0 0 1.25rem;
+      max-width: 60ch;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin: 2.5rem 0 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .project {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .project p {
+      margin: 0.4rem 0 0.9rem;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .flow {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .step {
+      background: var(--bg);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    .step.planned {
+      border: 1.5px dashed var(--dashed-border);
+      color: var(--muted);
+    }
+
+    .step-label {
+      font-weight: 600;
+      color: var(--accent);
+      margin-right: 0.35rem;
+    }
+
+    .step.planned .step-label {
+      color: var(--muted);
+    }
+
+    .meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.9rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.15rem 0.6rem;
+      color: var(--muted);
+    }
+
+    .exp-item {
+      margin-bottom: 1.5rem;
+    }
+
+    .exp-title {
+      font-weight: 600;
+      font-size: 1.02rem;
+    }
+
+    .exp-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Adnan Mohammed</h1>
+      <p class="tagline">
+        Cloud Engineer focused on Google Cloud, Kubernetes, and reliable delivery. Previously a Cloud Associate at Accenture, with an M.S. in Computer Science.
+      </p>
+      <nav class="links" aria-label="Primary links">
+        <a href="https://github.com/adnan-m0hd" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/m0hammed-adnan/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:contact.adnanmd@gmail.com">Email</a>
+        <a href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="projects">
+        <h2>Selected Projects</h2>
+
+        <article class="project">
+          <div class="project-header">
+            <h3>CI/CD Pipeline for a Containerized API (GCP / Cloud Run)</h3>
+            <a href="https://github.com/adnan-m0hd" target="_blank" rel="noopener">Read the code &rarr;</a>
+          </div>
+          <p>
+            A Flask service paired with a GitHub Actions pipeline and Terraform for Google Cloud. Solid steps run automatically on CI today; the dashed step is written in Terraform and workflow config but not yet applied to a live GCP project.
+          </p>
+          <div class="flow" aria-label="Pipeline stages">
+            <div class="step">
+              <span class="step-label">1. Test &amp; Validate</span>
+              Run pytest, then check Terraform formatting and validity.
+            </div>
+            <div class="step">
+              <span class="step-label">2. Build &amp; Push</span>
+              Build a non-root container image, tag with the commit SHA, and push to GitHub Container Registry.
+            </div>
+            <div class="step">
+              <span class="step-label">3. Smoke Test</span>
+              Start the container on the CI runner and call its health endpoint.
+            </div>
+            <div class="step planned">
+              <span class="step-label">4. Deploy (written, not yet applied)</span>
+              Deploy to Cloud Run using Workload Identity Federation with no stored service account keys.
+            </div>
+          </div>
+          <p class="meta">
+            <strong>Security checks:</strong> A separate workflow runs secret scanning (Gitleaks), image vulnerability scanning (Trivy), and advisory Terraform checks (Checkov).<br>
+            <strong>Key decision:</strong> Cloud Run over GKE Autopilot for lower idle cost and simpler operational overhead on a stateless API.
+          </p>
+          <div class="tags">
+            <span class="tag">GitHub Actions</span>
+            <span class="tag">Terraform</span>
+            <span class="tag">Cloud Run</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Workload Identity</span>
+            <span class="tag">Trivy / Gitleaks</span>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-header">
+            <h3>k8s-helm-platform — Local Runbook RAG on Kubernetes</h3>
+            <a href="https://github.com/adnan-m0hd/k8s-helm-platform" target="_blank" rel="noopener">Read the code &rarr;</a>
+          </div>
+          <p>
+            A containerized Flask Runbook RAG API (<code>flask-rag-api</code>) backed by a local Ollama LLM, deployed onto a multi-node kind Kubernetes cluster using Helm charts.
+          </p>
+          <p class="meta">
+            <strong>Platform controls:</strong> Configured Calico CNI for pod networking, Kubernetes <code>NetworkPolicies</code> for traffic isolation, and a <code>HorizontalPodAutoscaler</code> (HPA) to scale the API layer based on utilization.<br>
+            <strong>Key decision:</strong> Local Ollama + kind keeps iteration fast and zero-cost while exercising real Helm templating, CNI enforcement, and autoscaling mechanics.
+          </p>
+          <div class="tags">
+            <span class="tag">Kubernetes (kind)</span>
+            <span class="tag">Helm</span>
+            <span class="tag">Calico CNI</span>
+            <span class="tag">NetworkPolicies</span>
+            <span class="tag">HPA</span>
+            <span class="tag">Python / Flask</span>
+            <span class="tag">Ollama</span>
+          </div>
+        </article>
+      </section>
+
+      <section id="experience">
+        <h2>Experience</h2>
+        <div class="exp-item">
+          <div class="exp-title">Cloud Associate &mdash; Accenture</div>
+          <div class="exp-meta">August 2022 &ndash; July 2024</div>
+          <p>
+            Hands-on Google Cloud infrastructure and operations work across GKE, Compute Engine, Cloud Run, Cloud SQL, BigQuery, VPC networking, IAM, and Terraform.
+          </p>
+        </div>
+      </section>
+
+      <section id="education">
+        <h2>Education &amp; Certification</h2>
+        <div class="exp-item">
+          <div class="exp-title">M.S. Computer Science &mdash; Jacksonville State University</div>
+          <div class="exp-meta">May 2026</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-title">Google Cloud Associate Cloud Engineer</div>
+          <div class="exp-meta">Verify expiration date before marking as active (3-year validity)</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Built as static HTML/CSS and hosted on GitHub Pages. No trackers, no build step.
+    </footer>
+  </div>
+</body>
+</html>

@@ -6,37 +6,49 @@
   <title>Adnan Mohammed — Cloud Engineer</title>
   <style>
     :root {
-      --bg: #fafafa;
+      --bg: #f7f6f2;
+      --grid: rgba(24, 24, 27, 0.045);
       --surface: #ffffff;
-      --ink: #111111;
-      --muted: #525252;
-      --subtle: #737373;
-      --border: #e5e5e5;
-      --accent: #0f172a;
-      --mono-bg: #f4f4f5;
-      --live: #15803d;
-      --live-bg: #f0fdf4;
-      --live-border: #bbf7d0;
-      --plan: #a16207;
-      --plan-bg: #fefce8;
-      --plan-border: #fef08a;
+      --term-bg: #14171f;
+      --term-bar: #1e222d;
+      --term-ink: #e5e7eb;
+      --term-dim: #9ca3af;
+      --term-accent: #5eead4;
+      --term-warn: #fcd34d;
+      --ink: #18181b;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --border: #e4e4e7;
+      --border-strong: #18181b;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --ok-border: #bbf7d0;
     }
 
     [data-theme="dark"] {
-      --bg: #0a0a0a;
-      --surface: #121212;
-      --ink: #f5f5f5;
-      --muted: #a3a3a3;
-      --subtle: #737373;
-      --border: #262626;
-      --accent: #f5f5f5;
-      --mono-bg: #1c1c1c;
-      --live: #86efac;
-      --live-bg: rgba(21, 128, 61, 0.14);
-      --live-border: rgba(134, 239, 172, 0.25);
-      --plan: #fde047;
-      --plan-bg: rgba(161, 98, 7, 0.14);
-      --plan-border: rgba(253, 224, 71, 0.25);
+      --bg: #0f1117;
+      --grid: rgba(255, 255, 255, 0.035);
+      --surface: #161922;
+      --term-bg: #0b0d12;
+      --term-bar: #141720;
+      --ink: #f4f4f5;
+      --muted: #a1a1aa;
+      --subtle: #71717a;
+      --border: #262936;
+      --border-strong: #5eead4;
+      --accent: #5eead4;
+      --accent-soft: rgba(94, 234, 212, 0.1);
+      --warn: #fcd34d;
+      --warn-soft: rgba(245, 158, 11, 0.1);
+      --warn-border: rgba(252, 211, 77, 0.25);
+      --ok: #86efac;
+      --ok-soft: rgba(34, 197, 94, 0.1);
+      --ok-border: rgba(134, 239, 172, 0.25);
     }
 
     * { box-sizing: border-box; }
@@ -44,84 +56,187 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 32px 32px;
       color: var(--ink);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
     .wrap {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 3.5rem 1.5rem 5rem;
+      padding: 2.75rem 1.5rem 5rem;
     }
 
-    /* Top bar */
+    /* Nav */
     nav.top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 3.5rem;
-      font-size: 0.9rem;
+      margin-bottom: 3rem;
     }
 
     .brand {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.85rem;
+      font-weight: 600;
       color: var(--muted);
     }
 
     .theme-btn {
       appearance: none;
-      background: none;
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
       border-radius: 6px;
-      padding: 0.3rem 0.65rem;
-      font-size: 0.8rem;
+      padding: 0.3rem 0.68rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
       cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
     .theme-btn:hover {
       color: var(--ink);
-      border-color: var(--ink);
+      border-color: var(--border-strong);
     }
 
     /* Header */
     header {
-      margin-bottom: 4rem;
+      margin-bottom: 2.25rem;
     }
 
     h1 {
-      font-size: clamp(2rem, 4.5vw, 2.5rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin: 0 0 0.75rem;
+      font-size: clamp(2.1rem, 5vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      margin: 0 0 0.7rem;
     }
 
     .lead {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: var(--muted);
-      max-width: 56ch;
-      margin: 0 0 1.5rem;
+      max-width: 58ch;
+      margin: 0 0 1.4rem;
     }
 
-    .links {
+    .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem 1.25rem;
-      font-size: 0.92rem;
+      gap: 0.55rem;
     }
 
-    .links a {
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.48rem 0.9rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--ink);
       text-decoration: none;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    [data-theme="dark"] .btn-primary {
+      background: var(--accent);
+      color: #0f1117;
+      border-color: var(--accent);
     }
 
-    .links a:hover {
-      border-bottom-color: var(--ink);
+    /* Playful Terminal */
+    .terminal {
+      background: var(--term-bg);
+      color: var(--term-ink);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 3.5rem;
+      box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.35);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.83rem;
+    }
+
+    .term-bar {
+      background: var(--term-bar);
+      padding: 0.55rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .dots {
+      display: flex;
+      gap: 0.4rem;
+    }
+    .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4b5563;
+    }
+    .dots span:nth-child(1) { background: #ef4444; }
+    .dots span:nth-child(2) { background: #f59e0b; }
+    .dots span:nth-child(3) { background: #10b981; }
+
+    .term-title {
+      font-size: 0.74rem;
+      color: var(--term-dim);
+    }
+
+    .term-body {
+      padding: 0.95rem 1.1rem;
+      min-height: 120px;
+      line-height: 1.55;
+    }
+
+    .prompt { color: var(--term-accent); }
+    .cmd-out { color: #d1d5db; margin: 0.25rem 0 0.75rem; white-space: pre-wrap; }
+
+    .term-cmds {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.65rem 1.1rem 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .cmd-pill {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--term-ink);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 5px;
+      padding: 0.22rem 0.55rem;
+      font-family: inherit;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .cmd-pill:hover {
+      background: rgba(94, 234, 212, 0.14);
+      border-color: var(--term-accent);
+      color: var(--term-accent);
     }
 
     /* Sections */
@@ -129,25 +244,42 @@
       margin-bottom: 3.5rem;
     }
 
-    h2 {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--subtle);
-      margin: 0 0 1.25rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border);
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.15rem;
     }
 
-    /* Projects */
-    .project {
-      padding: 1.5rem 0;
-      border-bottom: 1px solid var(--border);
+    h2 {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0;
     }
-    .project:first-of-type { padding-top: 0.25rem; }
-    .project:last-of-type { border-bottom: none; padding-bottom: 0; }
+
+    .sec-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Cards */
+    .project {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.25rem;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .project:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
 
     .project-head {
       display: flex;
@@ -159,8 +291,8 @@
     }
 
     .project h3 {
-      font-size: 1.12rem;
-      font-weight: 650;
+      font-size: 1.1rem;
+      font-weight: 700;
       letter-spacing: -0.01em;
       margin: 0;
     }
@@ -168,13 +300,10 @@
     .repo-link {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.8rem;
-      color: var(--muted);
+      color: var(--accent);
       text-decoration: none;
     }
-    .repo-link:hover {
-      color: var(--ink);
-      text-decoration: underline;
-    }
+    .repo-link:hover { text-decoration: underline; }
 
     .statuses {
       display: flex;
@@ -190,29 +319,25 @@
       border-radius: 4px;
       border: 1px solid transparent;
     }
-    .s-live { color: var(--live); background: var(--live-bg); border-color: var(--live-border); }
-    .s-plan { color: var(--plan); background: var(--plan-bg); border-color: var(--plan-border); }
+    .s-live { color: var(--ok); background: var(--ok-soft); border-color: var(--ok-border); }
+    .s-plan { color: var(--warn); background: var(--warn-soft); border-color: var(--warn-border); }
 
     .project p {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--muted);
-      margin: 0 0 0.9rem;
+      margin: 0 0 0.85rem;
     }
-
-    .project p strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
+    .project p strong { color: var(--ink); font-weight: 600; }
 
     .pipeline {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 0.5rem;
-      margin: 1rem 0 1.1rem;
+      margin: 0.9rem 0 1rem;
     }
 
     .stage {
-      background: var(--surface);
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 0.65rem 0.8rem;
@@ -220,14 +345,12 @@
       line-height: 1.45;
       color: var(--muted);
     }
-
     .stage strong {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--ink);
       margin-bottom: 0.15rem;
     }
-
     .stage.unapplied {
       border-style: dashed;
       background: transparent;
@@ -235,48 +358,43 @@
 
     .stack {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--subtle);
-      margin-top: 0.75rem;
+      padding-top: 0.7rem;
+      border-top: 1px dashed var(--border);
     }
 
-    /* Experience / Education rows */
+    /* Timeline rows */
     .row {
       display: grid;
       grid-template-columns: 150px 1fr;
-      gap: 0.5rem 1.5rem;
-      padding: 0.85rem 0;
+      gap: 0.35rem 1.5rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--border);
     }
+    .row:last-child { border-bottom: none; }
 
     .when {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--subtle);
       padding-top: 0.15rem;
     }
 
-    .what h3 {
-      font-size: 1rem;
-      font-weight: 650;
-      margin: 0 0 0.2rem;
-    }
-
-    .what p {
-      font-size: 0.93rem;
-      color: var(--muted);
-      margin: 0;
-    }
+    .what h3 { font-size: 1rem; font-weight: 700; margin: 0 0 0.2rem; }
+    .what p { font-size: 0.92rem; color: var(--muted); margin: 0; }
 
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.86em;
-      background: var(--mono-bg);
+      font-size: 0.85em;
+      background: var(--accent-soft);
+      color: var(--accent);
       padding: 0.1rem 0.3rem;
       border-radius: 4px;
     }
 
     footer {
-      margin-top: 4rem;
+      margin-top: 3.5rem;
       padding-top: 1.25rem;
       border-top: 1px solid var(--border);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -289,16 +407,16 @@
     }
 
     @media (max-width: 560px) {
-      .wrap { padding: 2.25rem 1.15rem 3.5rem; }
-      .row { grid-template-columns: 1fr; gap: 0.2rem; }
+      .wrap { padding: 2rem 1.15rem 3.5rem; }
+      .row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <nav class="top" aria-label="Utility">
-      <span class="brand">adnan-m0hd.github.io</span>
-      <button class="theme-btn" id="themeBtn" type="button">Dark</button>
+      <span class="brand">~/adnan-m0hd</span>
+      <button class="theme-btn" id="themeBtn" type="button">dark mode</button>
     </nav>
 
     <header>
@@ -306,17 +424,41 @@
       <p class="lead">
         Cloud Engineer focused on Google Cloud, Kubernetes, and reliable delivery. Previously a Cloud Associate at Accenture, with an M.S. in Computer Science.
       </p>
-      <div class="links">
-        <a href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
-        <a href="https://github.com/adnan-m0hd" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/m0hammed-adnan/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:contact.adnanmd@gmail.com">Email</a>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://adnan-m0hd.github.io/resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+        <a class="btn" href="https://github.com/adnan-m0hd" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/m0hammed-adnan/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="mailto:contact.adnanmd@gmail.com">Email</a>
       </div>
     </header>
 
+    <section aria-label="Interactive terminal">
+      <div class="terminal">
+        <div class="term-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="term-title">adnan@cloud ~ bash</span>
+          <span></span>
+        </div>
+        <div class="term-body" id="termOut">
+          <div><span class="prompt">$</span> whoami</div>
+          <div class="cmd-out">Cloud engineer who likes clean Terraform plans, quiet pagers, and zero surprise cloud bills.</div>
+          <div style="color:#6b7280;font-size:0.78rem;">Click a command below &darr;</div>
+        </div>
+        <div class="term-cmds">
+          <button class="cmd-pill" data-cmd="whoami" type="button">$ whoami</button>
+          <button class="cmd-pill" data-cmd="stack" type="button">$ cat stack.txt</button>
+          <button class="cmd-pill" data-cmd="projects" type="button">$ ls projects/</button>
+          <button class="cmd-pill" data-cmd="status" type="button">$ kubectl get mood</button>
+        </div>
+      </div>
+    </section>
+
     <main>
       <section>
-        <h2>Selected Projects</h2>
+        <div class="sec-head">
+          <h2>01 // Selected Projects</h2>
+          <div class="sec-line"></div>
+        </div>
 
         <article class="project">
           <div class="project-head">
@@ -375,7 +517,10 @@
       </section>
 
       <section>
-        <h2>Experience</h2>
+        <div class="sec-head">
+          <h2>02 // Experience</h2>
+          <div class="sec-line"></div>
+        </div>
         <div class="row">
           <div class="when">Aug 2022 &ndash; Jul 2024</div>
           <div class="what">
@@ -386,7 +531,10 @@
       </section>
 
       <section>
-        <h2>Education &amp; Certification</h2>
+        <div class="sec-head">
+          <h2>03 // Education &amp; Certification</h2>
+          <div class="sec-line"></div>
+        </div>
         <div class="row">
           <div class="when">May 2026</div>
           <div class="what">
@@ -406,24 +554,55 @@
 
     <footer>
       <span>&copy; 2026 Adnan Mohammed</span>
-      <span>Static HTML/CSS &middot; Hosted on GitHub Pages</span>
+      <span>no build step &middot; no trackers</span>
     </footer>
   </div>
 
   <script>
+    // Theme toggle
     const root = document.documentElement;
-    const btn = document.getElementById('themeBtn');
+    const themeBtn = document.getElementById('themeBtn');
     const saved = localStorage.getItem('theme');
     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     function setTheme(t) {
       root.setAttribute('data-theme', t);
-      btn.textContent = t === 'dark' ? 'Light' : 'Dark';
+      themeBtn.textContent = t === 'dark' ? 'light mode' : 'dark mode';
     }
     setTheme(saved || (prefersDark ? 'dark' : 'light'));
-    btn.addEventListener('click', () => {
+    themeBtn.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       localStorage.setItem('theme', next);
       setTheme(next);
+    });
+
+    // Interactive terminal
+    const out = document.getElementById('termOut');
+    const replies = {
+      whoami: {
+        cmd: 'whoami',
+        res: 'Cloud engineer who likes clean Terraform plans, quiet pagers, and zero surprise cloud bills.'
+      },
+      stack: {
+        cmd: 'cat stack.txt',
+        res: 'GCP · Kubernetes · Helm · Terraform · Docker · GitHub Actions · Python/Flask · Ollama'
+      },
+      projects: {
+        cmd: 'ls projects/',
+        res: 'ci-cd-cloud-run-api/   (CI active, TF written/unapplied)\nk8s-helm-platform/     (kind + Calico + NetworkPolicies + HPA)'
+      },
+      status: {
+        cmd: 'kubectl get mood',
+        res: 'NAME          READY   STATUS     AGE\nadnan         1/1     Shipping   26y'
+      }
+    };
+
+    document.querySelectorAll('.cmd-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const entry = replies[btn.dataset.cmd];
+        out.innerHTML =
+          `<div><span class="prompt">$</span> ${entry.cmd}</div>` +
+          `<div class="cmd-out">${entry.res}</div>`;
+      });
     });
   </script>
 </body>

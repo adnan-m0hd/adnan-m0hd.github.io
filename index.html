@@ -1,80 +1,110 @@
 <!DOCTYPE html>
-<html lang="en" data-palette="paper">
+<html lang="en" data-palette="terracotta">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adnan Mohammed — Cloud Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    :root, [data-palette="paper"] {
-      --bg: #f6f5f0;
-      --surface: #ffffff;
-      --ink: #16161a;
-      --muted: #52525b;
-      --subtle: #71717a;
-      --border: #e0ded6;
-      --accent: #0f766e;
-      --accent-soft: #ecfdf5;
-      --warn: #b45309;
-      --warn-soft: #fffbeb;
-      --term-bg: #18181b;
-      --term-ink: #f4f4f5;
+    /* 4 curated palettes */
+    :root, [data-palette="terracotta"] {
+      --bg: #faf6f0;
+      --surface: #fffdf9;
+      --ink: #1e1b18;
+      --muted: #5c534a;
+      --subtle: #85796c;
+      --border: #e6ddd0;
+      --accent: #c2410c;
+      --accent-soft: #ffedd5;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --warn: #a16207;
+      --warn-soft: #fef9c3;
+      --term-bg: #1e1b18;
+      --term-bar: #2b2622;
+      --term-ink: #f5efe6;
+      --term-accent: #fb923c;
     }
 
-    [data-palette="midnight"] {
-      --bg: #0c0e14;
-      --surface: #141721;
-      --ink: #f3f4f6;
-      --muted: #9ca3af;
-      --subtle: #6b7280;
-      --border: #262b3b;
-      --accent: #5eead4;
-      --accent-soft: rgba(94, 234, 212, 0.12);
-      --warn: #fcd34d;
-      --warn-soft: rgba(252, 211, 77, 0.12);
-      --term-bg: #08090d;
-      --term-ink: #e5e7eb;
+    [data-palette="obsidian"] {
+      --bg: #0c1015;
+      --surface: #131922;
+      --ink: #edf2f7;
+      --muted: #9aa7b8;
+      --subtle: #667589;
+      --border: #232d3b;
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --ok: #6ee7b7;
+      --ok-soft: rgba(16, 185, 129, 0.15);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --term-bg: #080b0f;
+      --term-bar: #11161e;
+      --term-ink: #e2e8f0;
+      --term-accent: #34d399;
     }
 
-    [data-palette="blueprint"] {
-      --bg: #eff4fb;
+    [data-palette="forest"] {
+      --bg: #f1f5f0;
+      --surface: #fafcfa;
+      --ink: #162319;
+      --muted: #465749;
+      --subtle: #6c7d6f;
+      --border: #d2ded3;
+      --accent: #1d5c3a;
+      --accent-soft: #dff0e5;
+      --ok: #1d5c3a;
+      --ok-soft: #dff0e5;
+      --warn: #9a5b13;
+      --warn-soft: #fdf0db;
+      --term-bg: #162319;
+      --term-bar: #1f3123;
+      --term-ink: #ecf3ed;
+      --term-accent: #d4a84b;
+    }
+
+    [data-palette="cobalt"] {
+      --bg: #f3f6fc;
       --surface: #ffffff;
-      --ink: #0f2544;
-      --muted: #3b5375;
-      --subtle: #647c9e;
-      --border: #cfe0f5;
+      --ink: #10203a;
+      --muted: #415575;
+      --subtle: #697d9c;
+      --border: #d6e0f0;
       --accent: #1d4ed8;
       --accent-soft: #dbeafe;
+      --ok: #047857;
+      --ok-soft: #d1fae5;
       --warn: #b45309;
       --warn-soft: #fef3c7;
-      --term-bg: #0f2544;
-      --term-ink: #e0edff;
-    }
-
-    [data-palette="moss"] {
-      --bg: #f1f5f0;
-      --surface: #fbfdfb;
-      --ink: #1a241c;
-      --muted: #4a594d;
-      --subtle: #6d7d70;
-      --border: #d5e0d6;
-      --accent: #2f6f44;
-      --accent-soft: #e3f1e7;
-      --warn: #9a5b13;
-      --warn-soft: #fdf3e7;
-      --term-bg: #1a241c;
-      --term-ink: #e6efe7;
+      --term-bg: #0e1c33;
+      --term-bar: #162847;
+      --term-ink: #e6eefc;
+      --term-accent: #60a5fa;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(color-mix(in srgb, var(--ink) 8%, transparent) 1px, transparent 1px);
+      background-size: 28px 28px;
       color: var(--ink);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, .name {
+      font-family: "Space Grotesk", -apple-system, sans-serif;
+    }
+
+    code, .mono, .brand, .repo-link, .status, .stack, .when, .terminal, footer {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     .wrap {
@@ -83,46 +113,45 @@
       padding: 2.75rem 1.5rem 5.5rem;
     }
 
-    /* Top Nav */
+    /* Nav */
     nav.top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 3.5rem;
+      margin-bottom: 3.25rem;
       gap: 1rem;
     }
 
     .brand {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      color: var(--muted);
+      color: var(--accent);
     }
 
     .top-links {
       display: flex;
-      gap: 1rem;
+      gap: 1.1rem;
       font-size: 0.88rem;
-      font-weight: 500;
+      font-weight: 600;
     }
     .top-links a {
       color: var(--muted);
       text-decoration: none;
     }
-    .top-links a:hover { color: var(--ink); }
+    .top-links a:hover { color: var(--accent); }
 
-    /* Hero with playful letter hover (Daniel Sun inspired) */
-    header { margin-bottom: 3.25rem; }
+    /* Hero */
+    header { margin-bottom: 2.75rem; }
 
     .name {
-      font-size: clamp(2.4rem, 6vw, 3.4rem);
-      font-weight: 800;
+      font-size: clamp(2.5rem, 6.2vw, 3.6rem);
+      font-weight: 700;
       letter-spacing: -0.04em;
-      line-height: 1.08;
+      line-height: 1.05;
       margin: 0 0 0.85rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 0 0.32em;
+      gap: 0 0.3em;
     }
 
     .name span.char {
@@ -145,98 +174,148 @@
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.55rem;
+      gap: 0.6rem;
     }
 
     .btn {
       appearance: none;
       display: inline-flex;
       align-items: center;
+      font-family: "Plus Jakarta Sans", sans-serif;
       font-size: 0.88rem;
       font-weight: 600;
-      padding: 0.5rem 0.95rem;
+      padding: 0.52rem 1rem;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
-    .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
 
     .btn-primary {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
-    [data-palette="midnight"] .btn-primary {
       background: var(--accent);
-      color: #0c0e14;
+      color: #ffffff;
       border-color: var(--accent);
     }
+    [data-palette="obsidian"] .btn-primary { color: #0c1015; }
+    .btn-primary:hover { color: #ffffff; opacity: 0.92; }
+    [data-palette="obsidian"] .btn-primary:hover { color: #0c1015; }
 
-    /* Section Headings */
+    /* Terminal */
+    .terminal {
+      background: var(--term-bg);
+      color: var(--term-ink);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 3.5rem;
+      font-size: 0.82rem;
+      box-shadow: 0 16px 36px -20px rgba(0, 0, 0, 0.45);
+    }
+    .term-bar {
+      background: var(--term-bar);
+      padding: 0.55rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .dots { display: flex; gap: 0.4rem; }
+    .dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .dots span:nth-child(1) { background: #ef4444; }
+    .dots span:nth-child(2) { background: #f59e0b; }
+    .dots span:nth-child(3) { background: #10b981; }
+    .term-title { font-size: 0.72rem; color: rgba(255, 255, 255, 0.45); }
+    .term-body {
+      padding: 1rem 1.15rem;
+      min-height: 76px;
+      white-space: pre-wrap;
+      line-height: 1.55;
+    }
+    .prompt { color: var(--term-accent); font-weight: 600; }
+    .term-cmds {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .cmd-pill {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--term-ink);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      padding: 0.22rem 0.6rem;
+      font-family: inherit;
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .cmd-pill:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--term-accent);
+      color: var(--term-accent);
+    }
+
+    /* Sections */
     section { margin-bottom: 3.5rem; }
 
     .sec-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.25rem;
       padding-bottom: 0.5rem;
       border-bottom: 1px solid var(--border);
     }
-
     h2 {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
+      font-size: 1.15rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
+      letter-spacing: -0.02em;
+      color: var(--ink);
       margin: 0;
     }
-
-    .sec-hint {
-      font-size: 0.76rem;
-      color: var(--subtle);
+    h2 .num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-right: 0.4rem;
     }
+    .sec-hint { font-size: 0.78rem; color: var(--subtle); }
 
-    /* Interactive Case Study Cards (Bradley Ziffer / Conor O'Hollaren inspired) */
+    /* Cards */
     .project {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.35rem 1.5rem;
-      margin-bottom: 1.15rem;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      padding: 1.4rem 1.55rem;
+      margin-bottom: 1.2rem;
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
     .project:hover {
       transform: translateY(-2px);
       border-color: var(--accent);
-      box-shadow: 0 10px 26px -18px rgba(0, 0, 0, 0.25);
     }
-
     .project-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
       gap: 0.5rem 1rem;
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.5rem;
     }
-
     .project h3 {
-      font-size: 1.12rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
       margin: 0;
     }
-
     .repo-link {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
+      font-weight: 600;
       color: var(--accent);
       text-decoration: none;
     }
@@ -245,18 +324,16 @@
     .statuses {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 0.75rem;
+      gap: 0.45rem;
+      margin-bottom: 0.8rem;
     }
-
     .status {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 600;
-      padding: 0.15rem 0.52rem;
+      padding: 0.16rem 0.55rem;
       border-radius: 5px;
     }
-    .s-live { color: var(--accent); background: var(--accent-soft); }
+    .s-live { color: var(--ok); background: var(--ok-soft); }
     .s-plan { color: var(--warn); background: var(--warn-soft); }
 
     .project p {
@@ -265,27 +342,25 @@
       margin: 0 0 0.85rem;
     }
 
-    /* Native expandable details for case study phases */
     details.phases {
       margin-top: 0.65rem;
       border-top: 1px dashed var(--border);
       padding-top: 0.65rem;
     }
-
     details.phases summary {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--ink);
       cursor: pointer;
       list-style: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.4rem;
     }
     details.phases summary::-webkit-details-marker { display: none; }
     details.phases summary::before {
       content: "+";
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: "JetBrains Mono", monospace;
       color: var(--accent);
       font-weight: 700;
     }
@@ -294,15 +369,14 @@
     .pipeline {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 0.5rem;
-      margin: 0.85rem 0 0.75rem;
+      gap: 0.55rem;
+      margin: 0.85rem 0 0.8rem;
     }
-
     .stage {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
       font-size: 0.81rem;
       line-height: 1.45;
       color: var(--muted);
@@ -310,78 +384,56 @@
     .stage strong {
       display: block;
       color: var(--ink);
-      margin-bottom: 0.12rem;
+      margin-bottom: 0.15rem;
     }
     .stage.unapplied { border-style: dashed; background: transparent; }
 
     .stack {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--subtle);
-      margin-top: 0.85rem;
+      margin-top: 0.9rem;
     }
 
-    /* Mini Terminal (playful personal touch) */
-    .terminal {
-      background: var(--term-bg);
-      color: var(--term-ink);
-      border-radius: 10px;
-      padding: 1rem 1.15rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
-    }
-    .term-out { min-height: 44px; margin-bottom: 0.75rem; white-space: pre-wrap; }
-    .term-cmds { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .cmd-pill {
-      appearance: none;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--term-ink);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 5px;
-      padding: 0.2rem 0.55rem;
-      font-family: inherit;
-      font-size: 0.75rem;
-      cursor: pointer;
-    }
-    .cmd-pill:hover { background: rgba(255, 255, 255, 0.18); }
-
-    /* Experience / Education */
+    /* Timeline rows */
     .row {
       display: grid;
-      grid-template-columns: 150px 1fr;
-      gap: 0.3rem 1.5rem;
-      padding: 0.85rem 0;
+      grid-template-columns: 165px 1fr;
+      gap: 0.35rem 1.5rem;
+      padding: 0.9rem 0;
       border-bottom: 1px solid var(--border);
     }
     .row:last-child { border-bottom: none; }
-    .when {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
-      color: var(--subtle);
-      padding-top: 0.15rem;
-    }
-    .what h3 { font-size: 1rem; font-weight: 700; margin: 0 0 0.2rem; }
-    .what p { font-size: 0.92rem; color: var(--muted); margin: 0; }
+    .when { font-size: 0.77rem; color: var(--subtle); padding-top: 0.2rem; }
+    .what h3 { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.2rem; }
+    .what p { font-size: 0.93rem; color: var(--muted); margin: 0; }
 
-    /* Floating Palette Switcher (Spencer Gabor inspired) */
+    code {
+      font-size: 0.84em;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.1rem 0.32rem;
+      border-radius: 4px;
+    }
+
+    /* Palette dock */
     .palette-dock {
       position: fixed;
-      bottom: 1.15rem;
-      right: 1.15rem;
+      bottom: 1.2rem;
+      right: 1.2rem;
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 0.4rem 0.6rem;
+      padding: 0.42rem 0.65rem;
       border-radius: 999px;
-      box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.3);
       z-index: 50;
     }
     .swatch {
       appearance: none;
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       border: 2px solid var(--border);
       cursor: pointer;
@@ -394,8 +446,7 @@
       margin-top: 3rem;
       padding-top: 1.2rem;
       border-top: 1px solid var(--border);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       color: var(--subtle);
       display: flex;
       justify-content: space-between;
@@ -404,7 +455,7 @@
     }
 
     @media (max-width: 560px) {
-      .wrap { padding: 2rem 1.1rem 4.5rem; }
+      .wrap { padding: 2rem 1.15rem 4.5rem; }
       .row { grid-template-columns: 1fr; }
     }
   </style>
@@ -433,11 +484,27 @@
       </div>
     </header>
 
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <span class="term-title">adnan@cloud ~ zsh</span>
+        <span></span>
+      </div>
+      <div class="term-body" id="termOut"><span class="prompt">$</span> whoami
+Cloud engineer who likes clean Terraform plans, quiet pagers, and zero surprise cloud bills.</div>
+      <div class="term-cmds">
+        <button class="cmd-pill" data-cmd="whoami" type="button">$ whoami</button>
+        <button class="cmd-pill" data-cmd="stack" type="button">$ cat stack.txt</button>
+        <button class="cmd-pill" data-cmd="projects" type="button">$ ls projects/</button>
+        <button class="cmd-pill" data-cmd="mood" type="button">$ kubectl get mood</button>
+      </div>
+    </div>
+
     <main>
       <section id="work">
         <div class="sec-head">
-          <h2>Recent Adventures</h2>
-          <span class="sec-hint">Click "+" to inspect details</span>
+          <h2><span class="num">01</span> Selected Projects</h2>
+          <span class="sec-hint">Click + to expand</span>
         </div>
 
         <article class="project">
@@ -476,7 +543,7 @@
             <span class="status s-live">Multi-node kind + Helm</span>
           </div>
           <p>
-            A containerized Flask Runbook RAG API backed by a local Ollama LLM, deployed onto a multi-node kind Kubernetes cluster using Helm charts.
+            A containerized Flask Runbook RAG API (<code>flask-rag-api</code>) backed by a local Ollama LLM, deployed onto a multi-node kind Kubernetes cluster using Helm charts.
           </p>
           <details class="phases">
             <summary>Platform controls &amp; trade-offs</summary>
@@ -489,25 +556,9 @@
         </article>
       </section>
 
-      <section>
-        <div class="sec-head">
-          <h2>Quick Shell</h2>
-          <span class="sec-hint">Try a command</span>
-        </div>
-        <div class="terminal">
-          <div class="term-out" id="termOut">$ whoami
-Cloud engineer who prefers clean Terraform plans, quiet pagers, and zero surprise bills.</div>
-          <div class="term-cmds">
-            <button class="cmd-pill" data-cmd="whoami" type="button">whoami</button>
-            <button class="cmd-pill" data-cmd="stack" type="button">cat stack.txt</button>
-            <button class="cmd-pill" data-cmd="mood" type="button">kubectl get mood</button>
-          </div>
-        </div>
-      </section>
-
       <section id="background">
         <div class="sec-head">
-          <h2>Experience &amp; Credentials</h2>
+          <h2><span class="num">02</span> Experience &amp; Credentials</h2>
         </div>
         <div class="row">
           <div class="when">Aug 2022 &ndash; Jul 2024</div>
@@ -535,27 +586,27 @@ Cloud engineer who prefers clean Terraform plans, quiet pagers, and zero surpris
 
     <footer>
       <span>&copy; 2026 Adnan Mohammed</span>
-      <span>try the color dots &rarr;</span>
+      <span>switch colors &rarr;</span>
     </footer>
   </div>
 
   <!-- Palette Switcher -->
   <div class="palette-dock" role="group" aria-label="Color palette">
-    <button class="swatch" data-p="paper" title="Paper" style="background:#f6f5f0;" aria-pressed="true"></button>
-    <button class="swatch" data-p="blueprint" title="Blueprint" style="background:#1d4ed8;" aria-pressed="false"></button>
-    <button class="swatch" data-p="moss" title="Moss" style="background:#2f6f44;" aria-pressed="false"></button>
-    <button class="swatch" data-p="midnight" title="Midnight" style="background:#0c0e14;" aria-pressed="false"></button>
+    <button class="swatch" data-p="terracotta" title="Cream & Terracotta" style="background:#c2410c;" aria-pressed="true"></button>
+    <button class="swatch" data-p="obsidian" title="Obsidian & Mint" style="background:#0c1015;" aria-pressed="false"></button>
+    <button class="swatch" data-p="forest" title="Forest & Brass" style="background:#1d5c3a;" aria-pressed="false"></button>
+    <button class="swatch" data-p="cobalt" title="Cobalt & Paper" style="background:#1d4ed8;" aria-pressed="false"></button>
   </div>
 
   <script>
-    // Split hero name into bouncy individual letters
+    // Bouncy hero name letters
     const h1 = document.getElementById('heroName');
     const words = h1.textContent.trim().split(' ');
     h1.innerHTML = words.map(w =>
       `<span>${[...w].map(ch => `<span class="char">${ch}</span>`).join('')}</span>`
     ).join('');
 
-    // Palette switcher (saved in localStorage)
+    // Palette switcher
     const root = document.documentElement;
     const swatches = document.querySelectorAll('.swatch');
     function setPalette(p) {
@@ -563,10 +614,10 @@ Cloud engineer who prefers clean Terraform plans, quiet pagers, and zero surpris
       localStorage.setItem('palette', p);
       swatches.forEach(s => s.setAttribute('aria-pressed', s.dataset.p === p ? 'true' : 'false'));
     }
-    setPalette(localStorage.getItem('palette') || 'paper');
+    setPalette(localStorage.getItem('palette') || 'terracotta');
     swatches.forEach(s => s.addEventListener('click', () => setPalette(s.dataset.p)));
 
-    // Copy email button
+    // Copy email
     const copyBtn = document.getElementById('copyEmail');
     copyBtn.addEventListener('click', async () => {
       try {
@@ -578,15 +629,16 @@ Cloud engineer who prefers clean Terraform plans, quiet pagers, and zero surpris
       }
     });
 
-    // Mini shell
+    // Terminal commands
     const out = document.getElementById('termOut');
     const cmds = {
-      whoami: '$ whoami\nCloud engineer who prefers clean Terraform plans, quiet pagers, and zero surprise bills.',
-      stack: '$ cat stack.txt\nGCP · Kubernetes · Helm · Terraform · Docker · GitHub Actions · Flask · Ollama',
-      mood: '$ kubectl get mood\nNAME    READY   STATUS     AGE\nadnan   1/1     Shipping   26y'
+      whoami: '<span class="prompt">$</span> whoami\nCloud engineer who likes clean Terraform plans, quiet pagers, and zero surprise cloud bills.',
+      stack: '<span class="prompt">$</span> cat stack.txt\nGCP · Kubernetes · Helm · Terraform · Docker · GitHub Actions · Flask · Ollama',
+      projects: '<span class="prompt">$</span> ls projects/\nci-cd-cloud-run-api/   (CI active, TF written/unapplied)\nk8s-helm-platform/     (kind + Calico + NetworkPolicies + HPA)',
+      mood: '<span class="prompt">$</span> kubectl get mood\nNAME    READY   STATUS     AGE\nadnan   1/1     Shipping   26y'
     };
     document.querySelectorAll('.cmd-pill').forEach(b => {
-      b.addEventListener('click', () => out.textContent = cmds[b.dataset.cmd]);
+      b.addEventListener('click', () => out.innerHTML = cmds[b.dataset.cmd]);
     });
   </script>
 </body>
